@@ -44,6 +44,10 @@ example : ∀ n < 21, 3 < n → #(basisPartitions n) < #(restricted n (¬ 3 ∣ 
   simp only [card_basisPartitions, card_restricted_eq_restrictedCount]
   decide +kernel
 
+/-- The strict inequality beyond the range `n < 10⁴` of the kernel computation. -/
+example : #(basisPartitions (10 ^ 6)) < #(restricted (10 ^ 6) (¬ 3 ∣ ·)) :=
+  card_basisPartitions_lt_card_restricted (by norm_num)
+
 /-- The basis partition with rank vector `[1]` is the partition `2 = 2`: its Young diagram is a
 single row of two cells, with Durfee side `1` and successive rank `2 - 1`. -/
 example : (YoungDiagram.ofSuccessiveRanks [1]).card = 2 := by
